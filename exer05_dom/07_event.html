@@ -40,20 +40,20 @@
         마우스를 올려보세요!
         </div>
 
-        <script>
-            let box = document.querySelector('#box');
+    <script>
+        let box = document.querySelector('#box');
 
-            //마우스를 올렸을 때
-            box.addEventListener('mouseover', function(){
-                box.style.backgroundColor = 'red';
-                box.textContent = '마우스가 올라왔습니다.';
-            });
+        //마우스를 올렸을 때
+        box.addEventListener('mouseover', function(){
+            box.style.backgroundColor = 'red';
+            box.textContent = '마우스가 올라왔습니다.';
+        });
 
-            //마우스를 벗어났을 때
-            box.addEventListener('mouseout', function(){
-                box.style.backgroundColor = 'lightgray';
-                box.textContent = '마우스를 올려보세요!';
-            });
+        //마우스를 벗어났을 때
+        box.addEventListener('mouseout', function(){
+            box.style.backgroundColor = 'lightgray';
+            box.textContent = '마우스를 올려보세요!';
+        });
     </script>
 </body>
 </html>

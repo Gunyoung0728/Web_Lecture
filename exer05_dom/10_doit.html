@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>나만의 프로필 카드 만들기</h1>
+
+    이름:
+    <input type="text" id="name" value="홍길동">
+    <br><br>
+
+    자기소개:
+    <br>
+    <textarea id="intro">안녕하세요!</textarea>
+    <br><br>
+
+    배경색:
+    <input type="color" id="color" value="#add8e6">
+    <br><br>
+
+    글자 크기:
+    <select id="size">
+        <option value="16px">16px</option>
+        <option value="20px" selected>20px</option>
+        <option value="24px">24px</option>
+        <option value="30px">30px</option>
+    </select>
+    <br><br>
+
+    <button id="reset">초기화</button>
+    <br><br>
+
+    <div id="card" style="width: 500px; height: 300px;
+        background-color: lightgray; border-radius: 10px; text-align: center;
+        display: flex; flex-direction: column; justify-content: center; align-items: center;">
+
+        <h2 id="profileName">홍길동</h2>
+        <p id="profileIntro">안녕하세요!</p>
+    </div>
+
+    <script>
+        let name = document.querySelector("#name");
+        let intro = document.querySelector("#intro");
+        let color = document.querySelector("#color");
+        let size = document.querySelector("#size");
+        let resetBtn = document.querySelector("#reset");
+        let card = document.querySelector("#card");
+
+        function updateCard() {
+            let profileName = document.querySelector("#profileName");
+            let profileIntro = document.querySelector("#profileIntro");
+
+            profileName.textContent = name.value;
+            profileIntro.textContent = intro.value;
+            card.style.backgroundColor = color.value;
+            card.style.fontSize = size.value;
+        }
+
+        name.addEventListener("input", updateCard);
+        intro.addEventListener("input", updateCard);
+        color.addEventListener("input", updateCard);
+        size.addEventListener("change", updateCard);
+
+        resetBtn.addEventListener("click", function() {
+            name.value = "홍길동";
+            intro.value = "안녕하세요!";
+            color.value = "#add8e6";
+            size.value = "20px";
+            updateCard();
+        });
+    </script>
+</body>
+</html>
