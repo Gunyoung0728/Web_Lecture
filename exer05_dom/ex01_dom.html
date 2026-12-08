@@ -6,14 +6,30 @@
     <script>
         window.onload = function() {
             // TODO 1. ID로 제목 선택 및 색상 변경
+            let title = document.getElementById("title");
+            title.style.color = "blue";
 
             // TODO 2. h2 선택 및 텍스트 변경
+            let h2 = document.querySelector("h2");
+            h2.textContent = "JavaScript로 변경한 제목";
 
             // TODO 3. class로 여러 요소 선택 및 색상 변경
+            let items = document.querySelectorAll(".item");
+            for (let i = 0; i < items.length; i++) {
+                items[i].style.color = "red";
+            }
 
             // TODO 4. name으로 여러 요소 선택 및 배경색 변경
+            let msgs = document.getElementsByName("message");
+            for (let i = 0; i < msgs.length; i++) {
+                msgs[i].style.backgroundColor = "yellow";
+            }
 
             // TODO 5. 모든 p 요소 선택 및 글자 굵게 변경
+            let ps = document.querySelectorAll("p");
+            for (let i = 0; i < ps.length; i++) {
+                ps[i].style.fontWeight = "bold";
+            }
         };
     </script>
 </head>
